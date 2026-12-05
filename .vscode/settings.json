@@ -10,6 +10,20 @@
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // Rename the matching JSX/HTML tag while you edit one (built-in Auto Rename Tag).
+  "editor.linkedEditing": true,
+  // Color matching brackets and highlight the active bracket pair guide.
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
   // Controls how the editor should render whitespace characters.
   "editor.renderWhitespace": "boundary",
   // Quickly toggle between hiding and showing folders and files. (For Peep)

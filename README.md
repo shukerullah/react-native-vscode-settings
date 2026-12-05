@@ -2,56 +2,62 @@
 
 [Visual Studio Code](https://code.visualstudio.com/) is a code editor redefined and optimized for building and debugging modern web and cloud applications. Visual Studio Code is free and available on your favorite platform - Linux, Mac OSX, and Windows.
 
-This module will install `visual studio code` essential extensions and settings for `react-native`.
+This package sets up `Visual Studio Code` for `react-native` with one command: it installs essential extensions and adds recommended workspace settings to your project.
 
 ## Run react-native-vscode-settings
+
+Run it from the root folder of your React Native project:
 
 ```shell
 npx react-native-vscode-settings
 ```
 
-On `install` it will automatically install all plugins configured in library.
+It does two things:
+
+1. **Installs the extensions** listed below with the `code` command.
+2. **Adds the `.vscode` settings** (`settings.json` and `extensions.json`) to your project:
+   - If a file does not exist yet, it is created.
+   - If it exists, only the missing settings are added. **Your existing values and comments are kept**, and running it again changes nothing.
+   - If an existing file cannot be parsed, it is left untouched and our version is written next to it as `settings.react-native-vscode-settings.json`, so you can copy what you need.
+
+To only add the settings without installing extensions:
+
+```shell
+npx react-native-vscode-settings --skip-extensions
+```
 
 > **Note:**
 >
-> - Copy your vscode settings defined in your `.vscode/settings.json` file before installing this package.
-> - If you are using MAC then please make your that you have install `code` command in PATH. Please refer [Microsoft Blog](https://code.visualstudio.com/docs/setup/mac#_launching-from-the-command-line) for more details.
-> - All plugins are defined in package.json `postinstall` section.
-> - These prepacked plugins will definitely help developers of [React](https://github.com/facebook/react) & [ReactNative](https://github.com/facebook/react-native) community
+> - The `code` command must be in your PATH. See [Launching from the Command Line](#launching-from-the-command-line). If it is missing, the settings are still added and the extensions are skipped.
+> - If one extension fails to install, the others still install and the failures are listed at the end.
+> - The extension list is in [`postinstall.js`](postinstall.js).
 
 ## Essential Extensions
 
-- [React Native Tools](https://marketplace.visualstudio.com/items?itemName=vsmobile.vscode-react-native)
-- [Auto Close Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-close-tag)
-- [Auto Complete Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-complete-tag)
-- [Auto Rename Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)
-- [Babel JavaScript](https://marketplace.visualstudio.com/items?itemName=mgmcdermott.vscode-language-babel)
-- [Code Spellcheker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
+- [React Native Tools](https://marketplace.visualstudio.com/items?itemName=msjsdiag.vscode-react-native)
+- [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
 - [Color Highlight](https://marketplace.visualstudio.com/items?itemName=naumovs.color-highlight)
-- [Document This _by oouo-diogo-perdigao_](https://marketplace.visualstudio.com/items?itemName=oouo-diogo-perdigao.docthis)
 - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-- [Git Blame](https://marketplace.visualstudio.com/items?itemName=waderyan.gitblame)
 - [GitLens — Git supercharged](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
 - [Import Cost](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost)
-- [Indenticator](https://marketplace.visualstudio.com/items?itemName=SirTori.indenticator)
 - [Lorem ipsum](https://marketplace.visualstudio.com/items?itemName=Tyriar.lorem-ipsum)
-- [markdownlist](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)
+- [markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)
 - [Output Colorizer](https://marketplace.visualstudio.com/items?itemName=IBM.output-colorizer)
 - [Path Intellisense](https://marketplace.visualstudio.com/items?itemName=christian-kohler.path-intellisense)
 - [Peep](https://marketplace.visualstudio.com/items?itemName=nwallace.peep)
-- [Prettier - JavaScript formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+- [Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
 - [React-Native/React/Redux snippets for es6/es7](https://marketplace.visualstudio.com/items?itemName=EQuimper.react-native-react-redux)
 - [TODO Highlight](https://marketplace.visualstudio.com/items?itemName=wayou.vscode-todo-highlight)
-- [vscode-icons](https://marketplace.visualstudio.com/items?itemName=robertohuertasm.vscode-icons)
+- [vscode-icons](https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons)
+
+Earlier versions also installed Auto Close Tag, Auto Complete Tag, Auto Rename Tag, Babel JavaScript, Document This, Git Blame and Indenticator. VS Code now does what they did (or GitLens does), so they were dropped. The settings below turn on the built-in equivalents.
 
 ## Settings
 
-To get to the user and workspace settings:
+These are the settings added to `.vscode/settings.json`. To see or change them by hand:
 
-- On a Windows computer, click File > Preferences > Settings or Press **CTRL** + **,**
-- On a Mac, click Code > Preferences > Settings or Press **⌘** + **,**
-
-Paste following code with your design settings.
+- On Windows or Linux, click File > Preferences > Settings or press **CTRL** + **,**
+- On a Mac, click Code > Settings > Settings or press **⌘** + **,**
 
 ```json
 {
@@ -66,6 +72,20 @@ Paste following code with your design settings.
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // Rename the matching JSX/HTML tag while you edit one (built-in Auto Rename Tag).
+  "editor.linkedEditing": true,
+  // Color matching brackets and highlight the active bracket pair guide.
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
   // Controls how the editor should render whitespace characters.
   "editor.renderWhitespace": "boundary",
   // Quickly toggle between hiding and showing folders and files. (For Peep)
@@ -82,14 +102,18 @@ Paste following code with your design settings.
 }
 ```
 
+`.vscode/extensions.json` recommends React Native Tools, ESLint and Prettier, so teammates who open the project are prompted to install them.
+
 ## Launching from the Command Line
 
 You can also run VS Code from the terminal by typing `code` after adding it to the path:
 
 - Launch VS Code.
-- Open the Command Palette (**⇧** + **⌘** + **P**)/(**CRTL** + **SHIFT** + **P**) and type `shell command` to find the Shell Command: Install `code` command in PATH command.
+- Open the Command Palette (**⇧** + **⌘** + **P**)/(**CTRL** + **SHIFT** + **P**) and type `shell command` to find the Shell Command: Install `code` command in PATH command.
   ![shell-command](https://user-images.githubusercontent.com/963765/34649812-016b6834-f3d8-11e7-9ba9-c262bebf2837.png)
 - Restart the terminal for the new `$PATH` value to take effect.
+
+On Windows, the VS Code installer adds `code` to the PATH by default.
 
 Use the command `code /path/to/file/or/directory/you/want/to/open` to open your file or `code .` to open the current directory in `VS Code`.
 

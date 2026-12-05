@@ -1,8 +1,12 @@
 {
   "name": "react-native-vscode-settings",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Visual Studio Code settings for React Native",
   "bin": "./postinstall.js",
+  "files": [
+    "postinstall.js",
+    ".vscode"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shukerullah/react-native-vscode-settings.git"
@@ -18,10 +22,13 @@
     "react",
     "react-native"
   ],
-  "author": "Pir Shukarulalh Shah <shuker_rashdi@yahoo.com> (http://www.shukarullah.com)",
+  "author": "Pir Shukarullah Shah <shuker_rashdi@yahoo.com> (http://www.shukarullah.com)",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/shukerullah/react-native-vscode-settings/issues"
   },
-  "homepage": "https://github.com/shukerullah/react-native-vscode-settings#readme"
+  "homepage": "https://github.com/shukerullah/react-native-vscode-settings#readme",
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  }
 }
