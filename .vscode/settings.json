@@ -1,12 +1,9 @@
 {
-  // The number of spaces in a tab.
-  "editor.tabSize": 2,
-  // Specifies workbench icon theme.
-  "workbench.iconTheme": "vscode-icons",
-  // Format a file on save.
-  "editor.formatOnSave": true,
-  // Set Prettier default as formatter
+  // Format with Prettier on save. The project's Prettier config decides the style.
   "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  // Set per language as well, so a formatter someone picked for one language
+  // in their user settings doesn't override the project's choice.
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
@@ -19,22 +16,29 @@
   "[typescriptreact]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  // Rename the matching JSX/HTML tag while you edit one (built-in Auto Rename Tag).
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // Apply ESLint fixes on save.
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  // Two-space indentation, as in the React Native and Expo templates.
+  "editor.tabSize": 2,
+  // Rename the matching JSX closing tag while you edit the opening one.
   "editor.linkedEditing": true,
-  // Color matching brackets and highlight the active bracket pair guide.
-  "editor.bracketPairColorization.enabled": true,
-  "editor.guides.bracketPairs": "active",
-  // Controls how the editor should render whitespace characters.
-  "editor.renderWhitespace": "boundary",
-  // Quickly toggle between hiding and showing folders and files. (For Peep)
-  // To quickly hide/show files execute the Peep Toggle in Command Palette.
-  "files.exclude": {
-    ".*": false,
-    "ios/": false,
-    "*.lo*": false,
-    "LICENSE": false,
-    "android/": false,
-    "__tests__": false,
-    "node_modules/": false
+  // Don't watch CocoaPods and native build output: thousands of generated
+  // files change during every build.
+  "files.watcherExclude": {
+    "**/ios/Pods/**": true,
+    "**/ios/build/**": true,
+    "**/android/.gradle/**": true,
+    "**/android/build/**": true,
+    "**/android/app/build/**": true,
+    "**/android/app/.cxx/**": true,
+    "**/.expo/**": true
   }
 }

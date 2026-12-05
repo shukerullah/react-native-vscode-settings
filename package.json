@@ -1,26 +1,37 @@
 {
   "name": "react-native-vscode-settings",
-  "version": "1.1.0",
-  "description": "Visual Studio Code settings for React Native",
-  "bin": "./postinstall.js",
+  "version": "2.0.0",
+  "description": "One command to set up VS Code (or Cursor, VSCodium) for React Native and Expo projects: lean extension set and team settings",
+  "bin": {
+    "react-native-vscode-settings": "cli.js"
+  },
   "files": [
-    "postinstall.js",
-    ".vscode"
+    "cli.js",
+    ".vscode/settings.json"
   ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shukerullah/react-native-vscode-settings.git"
   },
   "keywords": [
-    "visual",
-    "studio",
-    "code",
     "vscode",
+    "visual-studio-code",
+    "cursor",
+    "vscodium",
     "settings",
     "setup",
     "extensions",
+    "eslint",
+    "prettier",
     "react",
-    "react-native"
+    "react-native",
+    "expo"
   ],
   "author": "Pir Shukarullah Shah <shuker_rashdi@yahoo.com> (http://www.shukarullah.com)",
   "license": "MIT",
